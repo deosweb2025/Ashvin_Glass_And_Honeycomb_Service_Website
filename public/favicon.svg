@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091c22"/>
+      <stop offset="100%" stop-color="#0f2f38"/>
+    </linearGradient>
+    <linearGradient id="tealPrism" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="50%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="glassFacet" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Architectural Badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bgGrad)" stroke="url(#tealPrism)" stroke-width="2.5"/>
+
+  <!-- Outer Honeycomb Hexagon Frame -->
+  <path d="M32 10L51 21V43L32 54L13 43V21L32 10Z" fill="url(#glassFacet)" stroke="url(#tealPrism)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Inner Glass Facet Reflection -->
+  <path d="M32 10L51 21L32 32L13 21L32 10Z" fill="#ffffff" fill-opacity="0.08"/>
+
+  <!-- Geometric 'A' Monogram (Ashvin Glass) -->
+  <path d="M32 19L42 42H36.8L34.6 36.5H29.4L27.2 42H22L32 19ZM32 25.8L30.2 32.5H33.8L32 25.8Z" fill="#ffffff"/>
+
+  <!-- Precision Glass Prism Highlight -->
+  <circle cx="32" cy="10" r="2" fill="#5eead4"/>
+</svg>

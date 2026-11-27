@@ -1,0 +1,395 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    background-color: #f4f8fa;
+    color: #0f172a;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    background-color: #f4f8fa;
+    color: #1e293b;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Glacier Ice Glass & Architectural Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(241, 245, 249, 1);
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+/* Luxury Architectural Glass Light-Refraction Canvas (Clean, Modern, No Busy Grid) */
+@keyframes prismDrift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes floatOrbSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+.honeycomb-bg {
+  position: relative;
+  background-color: #f8fbfc;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 15% 15%, rgba(13, 148, 136, 0.05) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 85% 85%, rgba(6, 182, 212, 0.05) 0%, transparent 65%),
+    linear-gradient(120deg, #ffffff 0%, #f4f8fa 50%, #ffffff 100%);
+  background-size: 100% 100%, 100% 100%, 200% 200%;
+  animation: prismDrift 18s ease-in-out infinite;
+}
+
+.honeycomb-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.75) 48%,
+    rgba(204, 251, 241, 0.16) 52%,
+    transparent 75%
+  );
+  background-size: 250% 250%;
+  animation: prismDrift 14s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+
+.animate-orb-slow {
+  animation: floatOrbSlow 10s ease-in-out infinite;
+}
+
+/* Animated Glass Prism Border Effect (Ice Teal <-> Brushed Copper) */
+@keyframes borderGlowTeal {
+  0%, 100% {
+    border-color: rgba(13, 148, 136, 0.38);
+    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.12);
+  }
+  50% {
+    border-color: rgba(180, 83, 9, 0.32);
+    box-shadow: 0 4px 20px rgba(180, 83, 9, 0.1);
+  }
+}
+
+.animated-glass-border {
+  animation: borderGlowTeal 6s ease-in-out infinite;
+}
+
+/* Shimmer Light Reflection */
+@keyframes glassSheen {
+  0% {
+    transform: translateX(-150%) skewX(-25deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-25deg);
+  }
+}
+
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: translateX(-150%) skewX(-25deg);
+  pointer-events: none;
+}
+
+.glass-sheen:hover::after {
+  animation: glassSheen 1.2s ease-out;
+}
+
+/* Glossy Architectural Glass Specular Panel & Light Sweep */
+@keyframes heroGlossSweep {
+  0% {
+    transform: translateX(-120%) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(180%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(180%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.hero-gloss-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(9, 28, 34, 0.52) 55%,
+    rgba(9, 28, 34, 0.68) 100%
+  );
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(20, 184, 166, 0.25),
+    0 25px 50px -12px rgba(9, 28, 34, 0.48);
+}
+
+.hero-gloss-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-gloss-sweep::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-22deg);
+  animation: heroGlossSweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .honeycomb-bg,
+  .honeycomb-bg::before,
+  .animate-orb-slow,
+  .hero-gloss-sweep::after,
+  .border-light-sweep,
+  .border-gradient-flow,
+  .border-laser-pulse,
+  .border-diamond-spin {
+    animation: none;
+  }
+}
+
+/* PageHeader Unique Animated Lower Borders */
+@keyframes borderLightSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes borderGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes borderLaserPulse {
+  0%, 100% {
+    width: 5rem;
+    opacity: 0.75;
+  }
+  50% {
+    width: 14rem;
+    opacity: 1;
+  }
+}
+
+@keyframes borderDiamondSpin {
+  0%, 100% {
+    transform: rotate(45deg) scale(1);
+    box-shadow: 0 0 8px rgba(13, 148, 136, 0.45);
+  }
+  50% {
+    transform: rotate(225deg) scale(1.2);
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.75);
+  }
+}
+
+.border-light-sweep {
+  animation: borderLightSweep 3.5s ease-in-out infinite;
+}
+
+.border-gradient-flow {
+  background-size: 200% 200%;
+  animation: borderGradientFlow 4s ease-in-out infinite;
+}
+
+.border-laser-pulse {
+  animation: borderLaserPulse 3s ease-in-out infinite;
+}
+
+.border-diamond-spin {
+  animation: borderDiamondSpin 5s ease-in-out infinite;
+}
+
+/* Gentle floating zoom/pan for Mobile Architectural Glass Background */
+@keyframes mobileGlassFloat {
+  0%, 100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.5%, -1.5%, 0);
+  }
+}
+
+.animate-mobile-glass-bg {
+  animation: mobileGlassFloat 14s ease-in-out infinite;
+}
+
+/* Animated Architectural Fluted / Reeded Glass & Caustic Light Texture */
+@keyframes flutedShimmer {
+  0% {
+    background-position: 0% 0%, 0% 50%, 0 0;
+  }
+  50% {
+    background-position: 100% 50%, 100% 50%, 28px 0;
+  }
+  100% {
+    background-position: 0% 0%, 0% 50%, 0 0;
+  }
+}
+
+.fluted-glass-bg {
+  background-color: #f2f7f9;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 80% 15%, rgba(6, 182, 212, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 55% at 15% 85%, rgba(13, 148, 136, 0.12) 0%, transparent 60%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.72) 0px,
+      rgba(255, 255, 255, 0.72) 10px,
+      rgba(204, 251, 241, 0.35) 14px,
+      rgba(14, 116, 144, 0.06) 18px,
+      rgba(255, 255, 255, 0.85) 24px,
+      rgba(255, 255, 255, 0.72) 28px
+    );
+  background-size: 180% 180%, 180% 180%, 28px 100%;
+  animation: flutedShimmer 16s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mobile-glass-bg,
+  .fluted-glass-bg,
+  .services-glass-bg,
+  .service-border-spin {
+    animation: none;
+  }
+}
+
+/* Rotating Prismatic Laser-Glass Card Border */
+@property --glass-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spinGlassBorder {
+  0% {
+    --glass-angle: 0deg;
+  }
+  100% {
+    --glass-angle: 360deg;
+  }
+}
+
+.service-border-spin {
+  background: conic-gradient(
+    from var(--glass-angle),
+    rgba(203, 213, 225, 0.35) 0deg,
+    rgba(13, 148, 136, 0.85) 60deg,
+    rgba(6, 182, 212, 0.95) 110deg,
+    rgba(255, 255, 255, 0.9) 150deg,
+    rgba(203, 213, 225, 0.35) 210deg,
+    rgba(13, 148, 136, 0.75) 280deg,
+    rgba(203, 213, 225, 0.35) 360deg
+  );
+  animation: spinGlassBorder 5s linear infinite;
+}
+
+/* Smooth Luxury Architectural Glass Light-Wash Background (Zero Stripes/Grids) */
+@keyframes servicesPrismDrift {
+  0% {
+    background-position: 0% 50%, 100% 50%, 0% 0%;
+  }
+  50% {
+    background-position: 100% 50%, 0% 50%, 100% 100%;
+  }
+  100% {
+    background-position: 0% 50%, 100% 50%, 0% 0%;
+  }
+}
+
+.services-glass-bg {
+  background-color: #f6fafb;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 15% 15%, rgba(13, 148, 136, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(6, 182, 212, 0.09) 0%, transparent 65%),
+    linear-gradient(125deg, #ffffff 0%, #eef6f8 38%, #f8fbfc 68%, #ffffff 100%);
+  background-size: 140% 140%, 140% 140%, 220% 220%;
+  animation: servicesPrismDrift 16s ease-in-out infinite;
+}
+
+/* Scroll margin offset for anchored navigation */
+section[id] {
+  scroll-margin-top: 5rem;
+}
